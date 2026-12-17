@@ -1,0 +1,13 @@
+order_item_one:
+  order_id: 1
+  dragon_id: 1
+  quantity: 2
+  created_at: 2024-12-14 10:00:00
+  updated_at: 2024-12-14 10:00:00
+
+order_item_two:
+  order_id: 1
+  dragon_id: 2
+  quantity: 1
+  created_at: 2024-12-14 10:00:00
+  updated_at: 2024-12-14 10:00:00

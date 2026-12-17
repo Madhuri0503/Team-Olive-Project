@@ -1,0 +1,36 @@
+# == Schema Information
+#
+# Table name: reviews
+#
+#  id         :bigint           not null, primary key
+#  content    :text
+#  rating     :integer
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  dragon_id  :bigint           not null
+#
+# Indexes
+#
+#  index_reviews_on_dragon_id  (dragon_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (dragon_id => dragons.id)
+#
+
+review_one:
+  id: 1
+  dragon_id: 1
+  rating: 5
+  content: "Amazing dragon! Highly recommended for fire battles."
+  created_at: 2024-12-14 10:00:00
+  updated_at: 2024-12-14 10:00:00
+
+review_two:
+  id: 2
+  dragon_id: 2
+  rating: 4
+  content: "Impressive ice dragon, but a bit slow."
+  created_at: 2024-12-14 10:00:00
+  updated_at: 2024-12-14 10:00:00
+

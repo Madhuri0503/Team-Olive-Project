@@ -1,0 +1,33 @@
+# == Schema Information
+#
+# Table name: adventure_log_shares
+#
+#  id               :bigint           not null, primary key
+#  created_at       :datetime         not null
+#  updated_at       :datetime         not null
+#  adventure_log_id :bigint           not null
+#  user_id          :bigint           not null
+#
+# Indexes
+#
+#  index_adventure_log_shares_on_adventure_log_id  (adventure_log_id)
+#  index_adventure_log_shares_on_user_id           (user_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (adventure_log_id => adventure_logs.id)
+#  fk_rails_...  (user_id => users.id)
+#
+
+
+adventure_log_share_one:
+  adventure_log_id: 1
+  user_id: 2
+  created_at: 2024-12-14 10:00:00
+  updated_at: 2024-12-14 10:00:00
+
+adventure_log_share_two:
+  adventure_log_id: 1
+  user_id: 3
+  created_at: 2024-12-14 10:00:00
+  updated_at: 2024-12-14 10:00:00
