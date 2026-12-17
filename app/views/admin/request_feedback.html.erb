@@ -1,0 +1,32 @@
+<h1>Request Details</h1>
+
+<p><strong>Request Name:</strong> <%= @request.name %></p>
+<p><strong>Created By:</strong> <%= @request.user.email %></p>
+
+<h2>Feedback</h2>
+<% if @feedbacks.any? %>
+  <ul>
+    <% @feedbacks.each do |feedback| %>
+      <li>
+        <strong><%= feedback.user.email %>:</strong> <%= feedback.content %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No feedback has been provided yet.</p>
+<% end %>
+
+<h3>Submit Feedback</h3>
+<%= form_with model: Feedback.new, url: request_feedback_path(@request), method: :post, local: true do |form| %>
+  <div class="form-group">
+    <%= form.label :content, "Your Feedback" %>
+    <%= form.text_area :content, class: "form-control", rows: 5 %>
+  </div>
+
+  <div class="form-group">
+    <%= form.submit "Submit Feedback", class: "btn btn-primary" %>
+  </div>
+<% end %>
+<div class="text-center mt-4">
+    <%= link_to "Back", all_requests_path, class: "btn btn-secondary btn-lg" %>
+</div>

@@ -1,0 +1,39 @@
+<h1>All User Orders</h1>
+
+<% if @orders&.any? %>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>User</th>
+        <th>Status</th>
+        <th>Order Date</th>
+        <th>Items</th>
+        <th>Total Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <tr>
+          <td><%= order.id %></td>
+          <td><%= order.user.email %></td>
+          <td><%= order.status %></td>
+          <td><%= order.created_at.strftime("%B %d, %Y %H:%M") %></td>
+          <td>
+            <% order.order_items.each do |item| %>
+              <p><%= item.quantity %> x <%= item.dragon.name %></p>
+            <% end %>
+          </td>
+          <td>$<%= order.order_items.sum { |item| item.quantity * item.dragon.price } %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No orders found.</p>
+<% end %>
+
+<div class="text-center mt-4">
+    <%= link_to "Back", admin_home_path, class: "btn btn-secondary btn-lg" %>
+</div>
+  

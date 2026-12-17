@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono Dragon</title>
+  <!-- Include Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body bgcolor="white" text="black">
+  <!-- App Name -->
+  <header class="mt-4">
+    <h1 class="text-center">Chrono Dragon</h1>
+  </header>
+  
+  <!-- Search Bar with Menu Button and Text Links -->
+  <div class="d-flex justify-content-between align-items-center mt-4 px-4">
+    <div class="container-fluid d-flex align-items-center justify-content-between mb-3">
+      <!-- Menu Button -->
+      <button class="btn btn-outline-primary me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Navigation Options -->
+      <div class="d-flex align-items-center gap-3">
+        <a href="/Wishlist" class="text-decoration-none text-primary">Wishlist</a>
+        <a href="/cart" class="text-decoration-none text-primary">Cart</a>
+        <!-- Profile Link to Toggle the Profile Box -->
+    <a href="profile" class="text-decoration-none text-primary" id="profileLink" data-bs-toggle="offcanvas" data-bs-target="#profileOffcanvas">Profile</a>
+  
+    <!-- Profile Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="profileOffcanvas" aria-labelledby="profileOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 id="profileOffcanvasLabel">Profile</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav d-flex flex-column align-items-start">
+      <% if user_signed_in? %>
+        <!-- Profile link showing user's email -->
+        <li class="nav-item">
+          <%= link_to "Hi, #{current_user.email}", edit_user_registration_path, class: "nav-link #{active_class(edit_user_registration_path)}" %>
+        </li>
+        <br>
+
+        <!-- Edit Profile and Sign Out -->
+        <li class="nav-item">
+          <%= link_to "Edit Profile", edit_user_registration_path, class: "nav-link btn btn-link #{active_class(edit_user_registration_path)}" %>
+        </li>
+        <li class="nav-item">
+          <%= button_to 'Sign Out', destroy_user_session_path, method: :delete, data: { turbo: false }, class: 'nav-link btn btn-link' %>
+        </li>
+      <% else %>
+        <!-- Sign In and Sign Up links for non-signed-in users -->
+        <li class="nav-item">
+          <%= link_to 'Sign In', new_user_session_path, class: "nav-link #{active_class(new_user_session_path)}" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to 'Sign Up', new_user_registration_path, class: "nav-link #{active_class(new_user_registration_path)}" %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>
+
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Menu -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+    <div class="offcanvas-header">
+      <h5 id="offcanvasMenuLabel">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled">
+        <li><a href="/home" class="text-decoration-none">Home</a></li>
+        <li><a href="/adventure_logs" class="text-decoration-none">Adventure Logs</a></li>
+        <li><a href="/community_feed" class="text-decoration-none">Community Feed</a></li>
+        <li><a href="/orders" class="text-decoration-none">Orders</a></li>
+        <li><a href="/track_request" class="text-decoration-none">Track Request</a></li>
+        <li><a href="/sales" class="text-decoration-none">Sales</a></li>
+        <li><a href="/recommendations" class="text-decoration-none">Recommendations</a></li>
+      </ul>
+    </div>
+  </div>
+  <!-- Main Content -->
+  <div class="container mt-5">
+    <h1 class="text-center"><%= @dragon.name %></h1>
+
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <img src="<%= asset_path("#{@dragon.name}.jpg") %>" alt="<%= @dragon.name %>" class="img-fluid" style="width: 100%; object-fit: cover;">
+      </div>
+      <div class="col-md-6">
+        <h3>Details</h3>
+        <p><strong>Size:</strong> <%= @dragon.size.capitalize %></p>
+        <p><strong>Speed:</strong> <%= @dragon.speed %> mph</p>
+        <p><strong>Ability:</strong> <%= @dragon.ability.capitalize %></p>
+        <p><strong>Price:</strong> $<%= number_with_precision(@dragon.price, precision: 2) %></p>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <!-- Wishlist and Add to Cart Buttons -->
+          <%= button_to 'Add to Wishlist', add_to_wishlist_path(dragon_id: @dragon.id), method: :post, class: 'wishlist-button btn btn-primary' %>
+
+          <%= button_to 'Add to Cart', add_to_cart_path(dragon_id: @dragon.id), method: :post, class: 'cart-button btn btn-primary' %>
+        </div>
+
+        <!-- Display Average Rating -->
+        <p><strong>Average Rating:</strong>
+          <%= @dragon.average_rating %> / 5
+          <% if @dragon.reviews.any? %>
+            (<%= pluralize(@dragon.reviews.count, 'review') %>)
+          <% else %>
+            (No reviews yet)
+          <% end %>
+        </p>
+
+        <div class="mt-3">
+          <!-- Review Form -->
+          <%= link_to 'Leave a Review', new_review_path(dragon_id: @dragon.id), class: 'btn btn-primary' %>
+        </div>
+
+        <div class="mt-3">
+         <!-- Request Assistance Button -->
+         <a href="<%= request_assistance_path(@dragon) %>" class="btn btn-primary">Request Assistance</a>
+         </div>
+         
+        <div class="mt-3">
+          <!-- Back to Home Button -->
+          <a href="/home" class="btn btn-secondary">Back to Home</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="mt-5">
+      <h3>Reviews</h3>
+      <% if @dragon.reviews.any? %>
+       <ul class="list-group">
+         <% @dragon.reviews.each do |review| %>
+          <li class="list-group-item">
+          <p><strong>Rating:</strong> <%= review.rating %> / 5</p>
+          <p><strong>Review:</strong> <%= review.content.present? ? review.content : '--' %></p>
+
+      </p>
+    </li>
+  <% end %>
+</ul>
+
+      <% else %>
+        <p class="text-muted">No reviews yet. Be the first to leave one!</p>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Include Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

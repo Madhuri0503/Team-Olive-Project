@@ -1,0 +1,33 @@
+<h1>Create New Dragon</h1>
+
+<%= bootstrap_form_with model: @dragon, url: new_dragon_path, method: :post, data: { turbo: false } do |form| %>
+  <div>
+  
+    <%= form.text_field :name %>
+  </div>
+  <div>
+ 
+    <%= form.text_field :size %>
+  </div>
+  <div>
+ 
+    <%= form.number_field :speed %>
+  </div>
+  <div>
+   
+    <%= form.text_field :ability %>
+  </div>
+  <div>
+
+    <%= form.number_field :price %>
+  </div>
+  <div class="form-group mb-3">
+  <%= form.select :on_sale, options_for_select(['True', 'False'], selected: @dragon.on_sale), { prompt: "Select Size" }, class: "form-control" %>
+</div>
+
+  
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

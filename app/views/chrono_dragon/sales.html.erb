@@ -1,0 +1,36 @@
+<h1>Sales for you</h1>
+<div class="container mt-5">
+    <div class="row mt-4">
+      <% if @dragons.any? %>
+        <% @dragons.each do |dragon| %>
+          <% if dragon.on_sale == true %>
+            <div class="col-md-3">
+              <div class="card mb-4">
+                <img src="<%= asset_path("#{dragon.name}.jpg") %>" alt="<%= dragon.name %>" class="card-img-top" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="card-body">
+                  <h5 class="card-title"><%= dragon.name %></h5>
+                  <p class="card-text">
+                    Size: <%= dragon.size.capitalize %> <br>
+                    Speed: <%= dragon.speed %> mph <br>
+                    Ability: <%= dragon.ability.capitalize %> <br>
+                    Price: $<%= number_with_precision(dragon.price, precision: 2) %>
+                  </p>
+                  <a href="#" class="btn btn-primary">Buy Now</a>
+                  <a href="<%= dragon_path(dragon.id) %>" class="btn btn-secondary">View Details</a>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+        <% if @dragons.none? { |dragon| dragon.price < 1800 } %>
+          <p class="text-center">No dragons found matching your query.</p>
+        <% end %>
+      <% else %>
+        <p class="text-center">No dragons available.</p>
+      <% end %>
+    </div>
+    <!-- Back to Home Button -->
+    <div class="col-12 text-center mt-4">
+      <%= link_to "Back to Home", root_path, class: "btn btn-primary" %>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+<h1>Community Feed</h1>
+
+<% if @shared_logs.any? %>
+  <% @shared_logs.each do |log| %>
+    <div class="adventure-log mb-4 p-3 border rounded">
+      <h2 class="text-primary"><%= log.name %></h2>
+      <p><strong>Location:</strong> <%= log.location %></p>
+      <p><strong>Date:</strong> <%= log.date %></p>
+      <p><strong>Shared by:</strong> <%= log.user.email %></p>
+      <p><strong>Log Description:</strong> <%= log.description.truncate(150) %></p>
+      
+
+      <!-- Display Existing Comments -->
+      <h4 class="mt-3">Comments</h4>
+      <% if log.comments.any? %>
+        <ul class="list-group">
+          <% log.comments.each do |comment| %>
+            <li class="list-group-item">
+              <strong><%= comment.user.email %>:</strong> <%= comment.content %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p>No comments yet. Be the first to comment!</p>
+      <% end %>
+
+      <!-- Post Comment Form -->
+      <%= bootstrap_form_with url: log_comments_path(adventure_log_id: log.id), method: :post, data: { turbo: false }, scope: :comment do |f| %>
+        <div class="form-group">
+          <%= f.text_area :content, rows: 2, placeholder: 'Write your comment here...', class: 'form-control' %>
+        </div>
+        <div class="form-group mt-2">
+          <%= f.submit 'Post Comment', class: 'btn btn-primary' %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+<% else %>
+  <p>No shared logs found. Start exploring adventures!</p>
+<% end %>
+
+<div class="mt-3">
+  <!-- Back to Home Button -->
+  <%= link_to 'Back to Home', '/home', class: 'btn btn-secondary' %>
+</div>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono Dragon</title>
+  <!-- Include Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body bgcolor="white" text="black">
+  <!-- App Name -->
+  <header class="mt-4">
+    <h1 class="text-center">Chrono Dragon</h1>
+  </header>
+  
+  <!-- Search Bar with Menu Button and Text Links -->
+  <div class="d-flex justify-content-between align-items-center mt-4 px-4">
+    <div class="container-fluid d-flex align-items-center justify-content-between mb-3">
+      <!-- Menu Button -->
+      <button class="btn btn-outline-primary me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Navigation Options -->
+      <div class="d-flex align-items-center gap-3">
+        <a href="/Wishlist" class="text-decoration-none text-primary">Wishlist</a>
+        <a href="/cart" class="text-decoration-none text-primary">Cart</a>
+        <!-- Profile Link to Toggle the Profile Box -->
+    <a href="profile" class="text-decoration-none text-primary" id="profileLink" data-bs-toggle="offcanvas" data-bs-target="#profileOffcanvas">Profile</a>
+  
+    <!-- Profile Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="profileOffcanvas" aria-labelledby="profileOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 id="profileOffcanvasLabel">Profile</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav d-flex flex-column align-items-start">
+      <% if user_signed_in? %>
+        <!-- Profile link showing user's email -->
+        <li class="nav-item">
+          <%= link_to "Hi, #{current_user.email}", edit_user_registration_path, class: "nav-link #{active_class(edit_user_registration_path)}" %>
+        </li>
+        <br>
+
+        <!-- Edit Profile and Sign Out -->
+        <li class="nav-item">
+          <%= link_to "Edit Profile", edit_user_registration_path, class: "nav-link btn btn-link #{active_class(edit_user_registration_path)}" %>
+        </li>
+        <li class="nav-item">
+          <%= button_to 'Sign Out', destroy_user_session_path, method: :delete, data: { turbo: false }, class: 'nav-link btn btn-link' %>
+        </li>
+      <% else %>
+        <!-- Sign In and Sign Up links for non-signed-in users -->
+        <li class="nav-item">
+          <%= link_to 'Sign In', new_user_session_path, class: "nav-link #{active_class(new_user_session_path)}" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to 'Sign Up', new_user_registration_path, class: "nav-link #{active_class(new_user_registration_path)}" %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Menu -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+    <div class="offcanvas-header">
+      <h5 id="offcanvasMenuLabel">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled">
+        <li><a href="/home" class="text-decoration-none">Home</a></li>
+        <li><a href="/adventure_logs" class="text-decoration-none">Adventure Logs</a></li>
+        <li><a href="/community_feed" class="text-decoration-none">Community Feed</a></li>
+        <li><a href="/orders" class="text-decoration-none">Orders</a></li>
+        <li><a href="/track_request" class="text-decoration-none">Track Request</a></li>
+        <li><a href="/sales" class="text-decoration-none">Sales</a></li>
+        <li><a href="/recommendations" class="text-decoration-none">Recommendations</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Wishlist Section -->
+  <div class="container mt-5">
+    <h1 class="mb-4">Your Wishlist</h1>
+
+    <% if @wishlist_items.any? %>
+      <ul class="list-unstyled">
+        <% @wishlist_items.each do |wishlist_item| %>
+          <li class="d-flex align-items-center mb-4 border-bottom pb-3">
+            <!-- Dragon Image -->
+            <img src="<%= asset_path("#{wishlist_item.dragon.name}.jpg") %>" 
+                 alt="<%= wishlist_item.dragon.name %>" 
+                 class="dragon-image me-3" 
+                 style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px;">
+
+            <!-- Dragon Details -->
+            <div class="me-auto">
+              <h4><%= wishlist_item.dragon.name %></h4>
+              <p class="mb-2">Price: $<%= wishlist_item.dragon.price %></p>
+              <%= link_to 'View Details', dragon_path(wishlist_item.dragon.id), class: 'btn btn-info btn-sm' %>
+            </div>
+
+            <!-- Action Links -->
+            <div class="d-flex gap-2">
+              <%= button_to 'Add to Cart', add_to_cart_path(dragon_id: wishlist_item.dragon.id), method: :post, class: 'cart-button btn btn-primary' %>
+              <%= button_to 'Remove from Wishlist', remove_from_wishlist_path(wishlist_item), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger btn-sm' %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>Your wishlist is empty.</p>
+    <% end %>
+  </div>
+
+  <div class="text-center mt-4">
+  <%= link_to 'Back', chrono_dragon_path, class: 'btn btn-primary' %>
+</div>
+
+  <!-- Include Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<h1>Create New Adventure Log</h1>
+
+<%= bootstrap_form_with model: @adventure_log, url: create_logs_path, method: :post, data: { turbo: false } do |f| %>
+  
+  <div class="form-group">
+ 
+    <%= f.text_field :name, class: 'form-control' %>
+  </div>
+  
+  <div class="form-group">
+    
+    <%= f.text_area :description, class: 'form-control' %>
+  </div>
+  
+  <div class="form-group">
+   
+    <%= f.date_field :date, class: 'form-control' %>
+  </div>
+  
+  <div class="form-group">
+   
+    <%= f.text_field :location, class: 'form-control' %>
+  </div>
+
+  <div class="form-group">
+    <!-- Save Button -->
+    <%= f.submit "Save as Draft", name: "save", class: 'btn btn-primary' %>
+    <!-- Post Button -->
+    <%= f.submit "Post", name: "post", class: 'btn btn-success' %>
+  </div>
+
+<% end %>
+
+<div class="mt-3">
+
+ <%= link_to 'Back to Adventure Logs', adventure_logs_path, class: 'btn btn-secondary' %>
+        </div>

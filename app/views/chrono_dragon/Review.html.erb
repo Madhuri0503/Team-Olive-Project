@@ -1,0 +1,14 @@
+<div class="container mt-5">
+  <h1 class="text-center">Leave a Review for <%= @dragon.name %></h1>
+
+  <%= bootstrap_form_with model: @review, url: reviews_path(dragon_id: @dragon.id), method: :post, data: { turbo: false } do |f| %>
+ 
+    <%= f.number_field :rating %>
+    <%= f.text_area :content %>
+    <%= f.submit %>
+   
+  <% end %>
+<div class="mt-4">
+    <%= link_to 'Back', dragon_path(@dragon), class: 'btn btn-secondary ms-3' %>
+  </div>
+</div>

@@ -1,0 +1,133 @@
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
+ * vendor/assets/stylesheets directory can be referenced here using a relative path.
+ *
+ * You're free to add application-wide styles to this file and they'll appear at the bottom of the
+ * compiled file so the styles you add here take precedence over styles defined in any other CSS
+ * files in this directory. Styles in this file should be added after the last require_* statement.
+ * It is generally better to create a new file per style scope.
+ *
+ */
+
+// Custom bootstrap variables must be set or imported *before* bootstrap.
+@import "darkly/variables";
+@import "bootstrap";
+@import "darkly/bootswatch";
+
+@import "rails_bootstrap_forms";
+
+// Styles for card images
+.card-img-top {
+  max-height: 240px; /* Adjust the height as needed */
+  object-fit: full; /* Ensures the image doesn't stretch */
+}
+
+// Required label indicator
+label.required:after {
+  content: " *";
+}
+
+// Main content area margin
+main {
+  margin-top: 20px;
+}
+
+// Dismissible alert padding
+.alert-dismissible {
+  padding-left: $alert-dismissible-padding-r;
+}
+
+// Body background and text color
+body {
+  background-color: white !important;
+  color: black !important;
+}
+
+// Bootstrap icon fill color
+.bi {
+  fill: black !important;
+}
+
+// Card styling
+.card {
+  background-color: white;
+  color: black;
+  border: 1px solid #ccc;
+}
+
+// Primary button styles
+.btn-primary {
+  background-color: #007bff;
+  border: none;
+}
+
+// Secondary button styles
+.btn-secondary {
+  background-color: #6c757d;
+  border: none;
+}
+
+// Form and button customization
+.form-check-label {
+  text-transform: capitalize;
+}
+
+.form-check {
+  margin-bottom: 10px;
+}
+
+.btn {
+  margin-right: 5px;
+}
+/* Sidebar styles */
+.sidebar {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+  color: white;
+}
+
+.sidebar h4 {
+  padding: 10px 15px;
+  color: #fff;
+}
+
+.sidebar .form-check-label {
+  color: #ccc;
+}
+
+.sidebar .btn-primary {
+  margin: 15px;
+}
+
+.sidebar .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+/* Main content */
+.main-content {
+  margin-left: 0;
+  transition: margin-left 0.5s;
+}
+
+/* Active sidebar */
+.sidebar.active {
+  width: 250px;
+}
+.main-content.active {
+  margin-left: 250px;
+}

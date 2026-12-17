@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono Dragons</title>
+  <!-- Include Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- App Name -->
+  <header class="mt-4">
+    <h1 class="text-center">Manage Dragons</h1>
+  </header>
+
+  <!-- Search Bar with Menu Button and Text Links -->
+  <div class="d-flex justify-content-between align-items-center mt-4 px-4">
+    <div class="container-fluid d-flex align-items-center justify-content-between mb-3">
+      <!-- Menu Button -->
+      <button class="btn btn-outline-primary me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <!-- Offcanvas Menu -->
+      <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+        <div class="offcanvas-header">
+          <h5 id="offcanvasMenuLabel">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="list-unstyled">
+            <li><a href="/admin_home" class="text-decoration-none">Home</a></li>
+            <li><a href="/admin_orders" class="text-decoration-none">Orders</a></li>
+            <li><a href="/all_requests" class="text-decoration-none">All Request</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Profile Link to Toggle the Profile Box -->
+      <a href="profile" class="text-decoration-none text-primary" id="profileLink" data-bs-toggle="offcanvas" data-bs-target="#profileOffcanvas">Profile</a>
+
+      <!-- Profile Offcanvas -->
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="profileOffcanvas" aria-labelledby="profileOffcanvasLabel">
+        <div class="offcanvas-header">
+          <h5 id="profileOffcanvasLabel">Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav d-flex flex-column align-items-start">
+            <% if user_signed_in? %>
+              <!-- Profile link showing user's email -->
+              <li class="nav-item">
+                <%= link_to "Hi, #{current_user.email}", edit_user_registration_path, class: "nav-link #{active_class(edit_user_registration_path)}" %>
+              </li>
+              <br>
+              <!-- Edit Profile and Sign Out -->
+              <li class="nav-item">
+                <%= link_to "Edit Profile", edit_user_registration_path, class: "nav-link btn btn-link #{active_class(edit_user_registration_path)}" %>
+              </li>
+              <li class="nav-item">
+                <%= button_to 'Sign Out', destroy_user_session_path, method: :delete, data: { turbo: false }, class: 'nav-link btn btn-link' %>
+              </li>
+            <% else %>
+              <!-- Sign In and Sign Up links for non-signed-in users -->
+              <li class="nav-item">
+                <%= link_to 'Sign In', new_user_session_path, class: "nav-link #{active_class(new_user_session_path)}" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to 'Sign Up', new_user_registration_path, class: "nav-link #{active_class(new_user_registration_path)}" %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create New Dragon Button -->
+  <div class="container mt-4">
+    <%= link_to 'Create New Dragon', new_dragon_path, class: 'btn btn-primary' %>
+  </div>
+
+  <!-- Dragons Table -->
+  <div class="container mt-4">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Size</th>
+          <th>Speed</th>
+          <th>Ability</th>
+          <th>Price</th>
+          <th>On Sale</th>
+          <th>Actions</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @dragons.each do |dragon| %>
+          <tr>
+            <td><%= dragon.name %></td>
+            <td><%= dragon.size %></td>
+            <td><%= dragon.speed %></td>
+            <td><%= dragon.ability %></td>
+            <td><%= number_to_currency(dragon.price) %></td>
+            <td><%= dragon.on_sale ? 'Yes' : 'No' %></td>
+            <td>
+              <%= link_to 'Edit', edit_dragon_path(dragon), class: 'btn btn-warning' %>
+              <td><%= button_to "Delete", show_dragon_path(dragon), method: :delete, data: { turbo: false } %></td>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Include Bootstrap JS and Popper.js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+

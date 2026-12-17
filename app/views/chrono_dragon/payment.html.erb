@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono Dragons</title>
+  <!-- Include Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- App Name -->
+  <header class="mt-4">
+    <h1 class="text-center">Chrono Dragons</h1>
+  </header>
+  <!-- Search Bar with Menu Button and Text Links -->
+  <div class="d-flex justify-content-between align-items-center mt-4 px-4">
+  <div class="container-fluid d-flex align-items-center justify-content-between mb-3">
+  <!-- Menu Button -->
+  <button class="btn btn-outline-primary me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+    <i class="fas fa-bars"></i>
+  </button>
+  <div class="d-flex gap-3">
+  <a href="/Wishlist" class="text-decoration-none text-primary">Wishlist</a>
+  <a href="/cart" class="text-decoration-none text-primary">Cart</a>
+  <a href="profile" class="text-decoration-none text-primary" id="profileLink" data-bs-toggle="offcanvas" data-bs-target="#profileOffcanvas">Profile</a>
+</div>
+    <!-- Profile Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="profileOffcanvas" aria-labelledby="profileOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 id="profileOffcanvasLabel">Profile</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav d-flex flex-column align-items-start">
+      <% if user_signed_in? %>
+        <!-- Profile link showing user's email -->
+        <li class="nav-item">
+          <%= link_to "Hi, #{current_user.email}", edit_user_registration_path, class: "nav-link #{active_class(edit_user_registration_path)}" %>
+        </li>
+        <br>
+
+        <!-- Edit Profile and Sign Out -->
+        <li class="nav-item">
+          <%= link_to "Edit Profile", edit_user_registration_path, class: "nav-link btn btn-link #{active_class(edit_user_registration_path)}" %>
+        </li>
+        <li class="nav-item">
+          <%= button_to 'Sign Out', destroy_user_session_path, method: :delete, data: { turbo: false }, class: 'nav-link btn btn-link' %>
+        </li>
+      <% else %>
+        <!-- Sign In and Sign Up links for non-signed-in users -->
+        <li class="nav-item">
+          <%= link_to 'Sign In', new_user_session_path, class: "nav-link #{active_class(new_user_session_path)}" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to 'Sign Up', new_user_registration_path, class: "nav-link #{active_class(new_user_registration_path)}" %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>
+
+
+
+
+
+  </div>
+</div>
+
+<!-- Offcanvas Menu -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+    <div class="offcanvas-header">
+      <h5 id="offcanvasMenuLabel">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled">
+        <li><a href="/home" class="text-decoration-none">Home</a></li>
+        <li><a href="/adventure_logs" class="text-decoration-none">Adventure Logs</a></li>
+        <li><a href="/community_feed" class="text-decoration-none">Community Feed</a></li>
+        <li><a href="/orders" class="text-decoration-none">Orders</a></li>
+        <li><a href="/track_request" class="text-decoration-none">Track Request</a></li>
+        <li><a href="/sales" class="text-decoration-none">Sales</a></li>
+        <li><a href="/recommendations" class="text-decoration-none">Recommendations</a></li>
+      </ul>
+    </div>
+  </div>
+
+
+<h2>Order Checkout - Payment Information</h2>
+
+<% if @payments.empty? %>
+  <p><%= flash.now[:alert] %></p>
+<% else %>
+  <h3>Saved payment methods</h3>
+  <div class="row">
+    <% @payments.each do |payment| %>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <p class="card-text"><strong>Card Type:</strong> <%= payment.card_type %></p>
+            <p class="card-text"><strong>Card Number:</strong> <%= payment.card_number %></p>
+            <p class="card-text"><strong>Expiry Date:</strong> <%= payment.expiry_date.strftime('%B %Y') %></p>
+            <%= form_tag(review_order_path, method: :get) do %>
+              <%= hidden_field_tag 'address_id', params[:address_id] %>
+              <%= hidden_field_tag 'payment_id', payment.id %>
+              <% if params[:order_id].present? %>
+                <%= hidden_field_tag 'order_id', params[:order_id] %>
+              <% end %>
+              <%= submit_tag 'Use this payment method', class: 'btn btn-primary' %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+
+<h3>Add new payment method: </h3>
+<div id="payment-section" class="container">
+  <%= bootstrap_form_with model: @payment, url: create_payment_path, method: :post, data: { turbo: false } do |f| %>
+  <div class="mb-3">
+    <div class="mb-3 row">
+      <div class="col-md-4">
+        <%= f.label :card_type, "Card Type: ", class: "form-label" %>
+      </div>
+      <div class="col-md-4">
+        <%= f.radio_button :card_type, "Credit Card", value: "Credit Card", required: true%>
+      </div>
+      <div class="col-md-4">
+        <%= f.radio_button :card_type, "Debit Card", value: "Debit Card" %>
+      </div>
+    </div>
+    <div class="invalid-feedback">Please select your card type.</div>
+  </div>
+    
+
+  <div class="mb-3">
+    <%= f.number_field :card_number, class: "form-control", required: true, pattern: "[0-9]*"   %>
+    <div class="invalid-feedback">Please enter your card number.</div>
+  </div>
+
+  <div class="mb-3 row">
+    <div class="col-md-6">
+      <%= f.select :expiry_month, options_for_select((1..12).map { |m| [Date::MONTHNAMES[m], m] }), { include_blank: 'Month' }, { class: "form-control", required: true } %>
+    </div>
+    <div class="col-md-6">
+      <%= f.select :expiry_year, options_for_select((Date.today.year..Date.today.year + 10).to_a), { include_blank: 'Year' }, { class: "form-control", required: true } %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.number_field :security_code, class: "form-control", required: true, pattern: "[0-9]*"  %>
+    <div class="invalid-feedback">Please enter your security code.</div>
+  </div>
+
+  <!-- Other form fields -->
+  <%= f.hidden_field :address_id, value: params[:address_id] %>
+  <% if params[:order_id].present? %>
+    <%= f.hidden_field :order_id, value: params[:order_id] %>
+  <% end %>
+
+  <!-- Button to submit the form -->
+  <%= f.submit "Review Order", class: "btn btn-primary" %>
+  <% end %>
+</div>

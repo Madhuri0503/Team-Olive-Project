@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono Dragon</title>
+  <!-- Include Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body bgcolor="white" text="black">
+  <!-- App Name -->
+  <header class="mt-4">
+    <h1 class="text-center">Chrono Dragon</h1>
+  </header>
+  
+  <!-- Search Bar with Menu Button and Text Links -->
+  <div class="d-flex justify-content-between align-items-center mt-4 px-4">
+    <div class="container-fluid d-flex align-items-center justify-content-between mb-3">
+      <!-- Menu Button -->
+      <button class="btn btn-outline-primary me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Navigation Options -->
+      <div class="d-flex align-items-center gap-3">
+        <a href="/Wishlist" class="text-decoration-none text-primary">Wishlist</a>
+        <a href="/cart" class="text-decoration-none text-primary">Cart</a>
+        <!-- Profile Link to Toggle the Profile Box -->
+    <a href="profile" class="text-decoration-none text-primary" id="profileLink" data-bs-toggle="offcanvas" data-bs-target="#profileOffcanvas">Profile</a>
+  
+    <!-- Profile Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="profileOffcanvas" aria-labelledby="profileOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 id="profileOffcanvasLabel">Profile</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav d-flex flex-column align-items-start">
+      <% if user_signed_in? %>
+        <!-- Profile link showing user's email -->
+        <li class="nav-item">
+          <%= link_to "Hi, #{current_user.email}", edit_user_registration_path, class: "nav-link #{active_class(edit_user_registration_path)}" %>
+        </li>
+        <br>
+
+        <!-- Edit Profile and Sign Out -->
+        <li class="nav-item">
+          <%= link_to "Edit Profile", edit_user_registration_path, class: "nav-link btn btn-link #{active_class(edit_user_registration_path)}" %>
+        </li>
+        <li class="nav-item">
+          <%= button_to 'Sign Out', destroy_user_session_path, method: :delete, data: { turbo: false }, class: 'nav-link btn btn-link' %>
+        </li>
+      <% else %>
+        <!-- Sign In and Sign Up links for non-signed-in users -->
+        <li class="nav-item">
+          <%= link_to 'Sign In', new_user_session_path, class: "nav-link #{active_class(new_user_session_path)}" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to 'Sign Up', new_user_registration_path, class: "nav-link #{active_class(new_user_registration_path)}" %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>
+
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Menu -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+    <div class="offcanvas-header">
+      <h5 id="offcanvasMenuLabel">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled">
+        <li><a href="/home" class="text-decoration-none">Home</a></li>
+        <li><a href="/adventure_logs" class="text-decoration-none">Adventure Logs</a></li>
+        <li><a href="/community_feed" class="text-decoration-none">Community Feed</a></li>
+        <li><a href="/orders" class="text-decoration-none">Orders</a></li>
+        <li><a href="/track_request" class="text-decoration-none">Track Request</a></li>
+        <li><a href="/sales" class="text-decoration-none">Sales</a></li>
+        <li><a href="/recommendations" class="text-decoration-none">Recommendations</a></li>
+      </ul>
+    </div>
+  </div>
+
+<h1 class="text-center mb-4">Your Cart</h1>
+
+<% if @cart_items.any? %>
+  <div class="container mt-5">
+    <div class="row mt-4">
+      <% total_price = 0 %> <!-- Initialize total price -->
+      <% @cart_items.sort_by(&:id).each_with_index do |cart_item, index| %> <!-- Sort by ID to keep consistent order -->
+        <% subtotal = cart_item.quantity * cart_item.dragon.price %> <!-- Calculate subtotal -->
+        <% total_price += subtotal %> <!-- Accumulate total price -->
+
+        <div class="col-md-4" id="cart-item-<%= cart_item.id %>"> <!-- Unique ID for each item -->
+          <div class="card mb-4">
+            <img src="<%= asset_path("#{cart_item.dragon.name}.jpg") %>" alt="<%= cart_item.dragon.name %>" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover;">
+            <div class="card-body text-center">
+              <h5 class="card-title"><%= cart_item.dragon.name %></h5>
+              <p class="card-text">
+                <strong>Size:</strong> <%= cart_item.dragon.size.capitalize %> <br>
+                <strong>Speed:</strong> <%= cart_item.dragon.speed %> mph <br>
+                <strong>Ability:</strong> <%= cart_item.dragon.ability.capitalize %> <br>
+                <strong>Price per unit:</strong> $<%= number_with_precision(cart_item.dragon.price, precision: 2) %> <br>
+                <strong>Subtotal:</strong> $<%= number_with_precision(subtotal, precision: 2) %> <!-- Subtotal -->
+              </p>
+              <p><strong>Quantity:</strong> <%= cart_item.quantity %> </p><!-- Added Quantity -->
+              <!-- Quantity Section -->
+              <div class="quantity-control d-flex justify-content-center align-items-center mb-3">
+                <%= button_to '-', update_cart_path(cart_item, quantity: cart_item.quantity - 1), method: :patch, class: 'btn btn-outline-secondary', disabled: cart_item.quantity <= 1, id: "decrease-#{cart_item.id}" %>
+                <input type="text" value="<%= cart_item.quantity %>" readonly class="form-control text-center mx-2" style="width: 50px;" id="quantity-<%= cart_item.id %>" />
+                <%= button_to '+', update_cart_path(cart_item, quantity: cart_item.quantity + 1), method: :patch, class: 'btn btn-outline-secondary', id: "increase-#{cart_item.id}" %>
+              </div>
+              <!-- End Quantity Section -->
+
+              <%= link_to 'View Details', dragon_path(cart_item.dragon), class: 'btn btn-secondary d-block mb-2' %>
+              <%= button_to 'Remove from Cart', remove_from_cart_path(cart_item), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger d-block w-100' %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Total Price Section -->
+    <div class="text-end mt-4">
+      <h4>Total Price: $<%= number_with_precision(total_price, precision: 2) %></h4> <!-- Display Total -->
+    </div>
+
+    <!-- Proceed to Checkout Button -->
+    <div class="text-end mt-4">
+    <%= link_to "Proceed to Checkout>>", address_path, class: "btn btn-success" %>
+  </div>
+  </div>
+<% else %>
+  <p class="text-center">Your Cart is empty.</p>
+<% end %>
+
+<div class="text-center mt-4">
+  <%= link_to 'Back', chrono_dragon_path, class: 'btn btn-primary' %>
+</div>

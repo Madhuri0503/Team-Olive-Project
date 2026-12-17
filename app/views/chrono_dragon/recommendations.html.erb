@@ -1,0 +1,38 @@
+<h1>Recommendations for You</h1>
+<div class="container mt-5">
+  <div class="row mt-4">
+    <% if @dragons.any? %> <!-- Check if dragons exist -->
+      <% @dragons.first(2).each do |dragon| %> <!-- Limit to 2 dragons -->
+        <div class="col-md-6 d-flex justify-content-center mb-4">
+          <div class="card" style="width: 18rem;">
+            <!-- Make sure the images are responsive and fit correctly -->
+            <img src="<%= asset_path("#{dragon.name}.jpg") %>" alt="<%= dragon.name %>" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover;">
+            <div class="card-body">
+              <h5 class="card-title"><%= dragon.name %></h5>
+              <p class="card-text">
+                Size: <%= dragon.size.capitalize %> <br>
+                Speed: <%= dragon.speed %> mph <br>
+                Ability: <%= dragon.ability.capitalize %> <br>
+                Price: $<%= number_with_precision(dragon.price, precision: 2) %>
+              </p>
+              <a href="#" class="btn btn-primary">Buy Now</a>
+              <a href="<%= dragon_path(dragon.id) %>" class="btn btn-secondary">View Details</a>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <% if @dragons.first(2).none? { |dragon| dragon.price < 1800 } %> <!-- If no dragon matches -->
+        <p class="text-center">No dragons found matching your recommendations.</p>
+      <% end %>
+
+    <% else %>
+      <p class="text-center">No dragons available for recommendations.</p>
+    <% end %>
+  </div>
+
+  <!-- Back to Home Button -->
+  <div class="col-12 text-center mt-4">
+    <%= link_to "Back to Home", root_path, class: "btn btn-primary" %>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<h1>Create Request Assistance</h1>
+ 
+<%= bootstrap_form_with model: @request, url: post_requests_path(@request), method: :post, data: { turbo: false } do |f| %>
+  <%= f.text_field :name %>
+  <%= f.text_field :purchaseitem %>
+  <%= f.text_field :query %>
+  <%= f.text_field :city %>
+  <%= f.text_field :state %>
+  <%= f.number_field :zipcode %>
+
+  <%= f.submit %>
+ 
+<% end %>
